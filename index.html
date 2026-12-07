@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ملعب البكسل | ألعاب صغيرة مجانية - Pixel Playground</title>
-<meta name="description" content="12 لعبة صغيرة مجانية تعمل مباشرة في المتصفح: إكس أو، الذاكرة، اضرب الخلد، النرد وغيرها. العب الآن بدون تسجيل.">
+<meta name="description" content="13 لعبة صغيرة مجانية تعمل مباشرة في المتصفح: إكس أو، الذاكرة، الثعبان، اضرب الخلد وغيرها. العب الآن بدون تسجيل.">
 <meta name="robots" content="index, follow">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,11 +14,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://syabdo865.github.io/pixel-playground/">
 <meta property="og:title" content="ملعب البكسل | ألعاب صغيرة مجانية - Pixel Playground">
-<meta property="og:description" content="12 لعبة صغيرة مجانية تعمل مباشرة في المتصفح. العب الآن بدون تسجيل.">
+<meta property="og:description" content="13 لعبة صغيرة مجانية تعمل مباشرة في المتصفح. العب الآن بدون تسجيل.">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#3b5bfd">
+<meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #e6efff;
@@ -756,6 +758,645 @@ html[lang="ar"] body * {
 .board, .memgrid, .molegrid, .pad, .simon, .dicebox, .arena, .toppings {
   direction: ltr;
 }
+body {
+  font-size: 17px;
+  line-height: 1.65;
+}
+.app {
+  padding: 1.5rem;
+}
+.top {
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.hud {
+  gap: 0.6rem;
+}
+.tabs {
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+.tab:not([data-view="home"]):not([data-view="settings"]):not([data-view="feedback"]) {
+  display: none;
+}
+.hero {
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+}
+.hero .row {
+  margin-top: 1.2rem;
+  gap: 0.9rem;
+}
+.section-title {
+  font-size: 1.4rem;
+  margin: 2.5rem 0 1.1rem;
+}
+.grid {
+  gap: 1.6rem;
+}
+.grid.steps {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.step {
+  background: var(--surface);
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--shadow);
+  padding: 1.25rem;
+}
+.step h3 {
+  margin-bottom: 0.5rem;
+}
+.step p {
+  margin: 0;
+  color: var(--muted);
+}
+.stepnum {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-bottom: 0.7rem;
+  background: var(--sun);
+  color: var(--on-accent);
+  border: 3px solid var(--line);
+  border-radius: 50%;
+  font-family: "Bungee", "Impact", sans-serif;
+}
+.gamecard {
+  padding: 1.4rem;
+  gap: 0.8rem;
+}
+.panel {
+  padding: 1.6rem;
+  margin-bottom: 2rem;
+}
+.sub {
+  margin-bottom: 1.3rem;
+}
+.row {
+  gap: 0.9rem;
+}
+.scoreline {
+  gap: 1.6rem;
+  margin-top: 1rem;
+}
+.status {
+  margin: 0.6rem 0;
+}
+.board, .memgrid, .molegrid, .pad {
+  gap: 12px;
+  margin: 1.3rem auto;
+}
+.feed {
+  margin-top: 2rem;
+}
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --line: #e1e5f0;
+  --text: #121528;
+  --muted: #667089;
+  --primary: #3b5bfd;
+  --on-primary: #ffffff;
+  --primary-soft: rgba(59, 91, 253, 0.12);
+  --lime: #34d399;
+  --pink: #ff6b81;
+  --cyan: #4cc3ff;
+  --sun: #ffc247;
+  --danger: #ef4444;
+  --on-accent: #101323;
+  --shadow: transparent;
+  --soft: 0 1px 2px rgba(16, 19, 35, 0.06), 0 8px 24px rgba(16, 19, 35, 0.07);
+  --soft-hover: 0 2px 4px rgba(16, 19, 35, 0.08), 0 14px 32px rgba(16, 19, 35, 0.13);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d0f17;
+    --surface: #161925;
+    --surface-2: #1e2231;
+    --line: #2a2f42;
+    --text: #eceef7;
+    --muted: #a0a7c0;
+    --primary: #7b90ff;
+    --on-primary: #0d0f17;
+    --primary-soft: rgba(123, 144, 255, 0.18);
+    --soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --soft-hover: 0 2px 4px rgba(0, 0, 0, 0.5), 0 14px 32px rgba(0, 0, 0, 0.5);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d0f17;
+  --surface: #161925;
+  --surface-2: #1e2231;
+  --line: #2a2f42;
+  --text: #eceef7;
+  --muted: #a0a7c0;
+  --primary: #7b90ff;
+  --on-primary: #0d0f17;
+  --primary-soft: rgba(123, 144, 255, 0.18);
+  --soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --soft-hover: 0 2px 4px rgba(0, 0, 0, 0.5), 0 14px 32px rgba(0, 0, 0, 0.5);
+}
+h1, h2, h3, .chip b, .count, .display, .cell, .stepnum, .btn.big, .btn.reaction {
+  font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.top {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 0.9rem 1.2rem;
+  box-shadow: var(--soft);
+}
+.logo {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  border-radius: 14px;
+  transform: none;
+}
+.brand h1 {
+  font-size: 1.35rem;
+}
+.chip {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+.xpbar {
+  height: 8px;
+  border: none;
+  background: var(--surface-2);
+}
+.xpfill {
+  background: var(--primary);
+}
+.btn {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0.6rem 1.1rem;
+  font-weight: 700;
+  box-shadow: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--soft);
+}
+.btn:active {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+.btn.lime { background: var(--lime); color: var(--on-accent); }
+.btn.pink { background: var(--pink); color: var(--on-accent); }
+.btn.cyan { background: var(--cyan); color: var(--on-accent); }
+.btn.on { background: var(--lime); color: var(--on-accent); }
+.btn.ghost {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+.btn.small {
+  padding: 0.35rem 0.8rem;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.btn.big {
+  font-size: 1.15rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 14px;
+}
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.btn.tab {
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  box-shadow: none;
+}
+.btn.tab:hover {
+  transform: none;
+  box-shadow: none;
+  color: var(--text);
+}
+.btn.tab.current {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--soft);
+  transform: none;
+}
+.panel, .feed, .gamecard, .step {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--soft);
+}
+.gamecard {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.gamecard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--soft-hover);
+}
+.gamecard .ico {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  font-size: 1.8rem;
+  background: var(--surface-2);
+  border-radius: 14px;
+}
+.hero {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  border-radius: 24px;
+  box-shadow: var(--soft-hover);
+}
+.hero h2, .hero p {
+  color: var(--on-primary);
+}
+.hero p {
+  opacity: 0.92;
+}
+.hero .btn.ghost {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--on-primary);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.stepnum {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: none;
+}
+.section-title {
+  font-size: 1.25rem;
+}
+.cell, .mcard, .btn.hole, .display, .meter, .bar, .arena2 {
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.cell {
+  border-radius: 14px;
+}
+.cell:hover:not(:disabled) {
+  background: var(--primary-soft);
+  color: var(--text);
+}
+.mcard {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: 14px;
+}
+.mcard.up {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.mcard.done {
+  background: var(--lime);
+  color: var(--on-accent);
+}
+.simon button {
+  border: none;
+  border-radius: 18px;
+  box-shadow: none;
+}
+.meter div, .bar div {
+  background: var(--primary);
+}
+.ach {
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+.ach.got {
+  border: 1px solid transparent;
+  background: var(--lime);
+  color: var(--on-accent);
+}
+.toast {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--soft-hover);
+}
+.modalbox {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--soft-hover);
+}
+input[type="text"] {
+  border: 1px solid var(--line);
+}
+.fblabel {
+  display: block;
+  font-weight: 700;
+  margin: 1.3rem 0 0.5rem;
+}
+.fbtext, #view-feedback input[type="text"] {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 0.75rem 0.9rem;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.fbtext {
+  resize: vertical;
+  min-height: 140px;
+}
+.fbtrap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.fbstar {
+  font-size: 1.3rem;
+  padding: 0.25rem 0.7rem;
+}
+.fbcount {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+:root {
+  --sec: clamp(2.5rem, 6vw, 4.5rem);
+}
+.app {
+  max-width: 1120px;
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2rem) 4rem;
+}
+.top {
+  padding: 1.1rem 1.6rem;
+  margin-bottom: 1.5rem;
+}
+.hud .chip:last-child {
+  display: none;
+}
+.xpbar {
+  margin-bottom: 2rem;
+}
+.tabs {
+  margin-bottom: var(--sec);
+}
+.hero {
+  padding: clamp(2rem, 6vw, 4rem);
+  margin-bottom: 0;
+}
+.hero h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: 1.1rem;
+}
+.hero p {
+  max-width: 46ch;
+  font-size: 1.1rem;
+  margin-bottom: 0;
+}
+.hero .row {
+  margin-top: 2rem;
+  gap: 1rem;
+}
+.hero .btn.pink {
+  background: var(--surface);
+  color: var(--text);
+}
+#view-home .grid {
+  margin-top: 0 !important;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+#view-home .grid.cols3 {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.section-title {
+  font-size: 1.4rem;
+  margin: var(--sec) 0 1.5rem;
+}
+.gamecard {
+  padding: 1.75rem;
+  gap: 1rem;
+}
+.gamecard .row {
+  margin-top: 0.5rem;
+}
+.gamecard .btn.lime {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.gamecard .btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+.gamecard .btn.ghost:hover {
+  color: var(--text);
+  box-shadow: none;
+}
+#view-home .panel {
+  margin: var(--sec) 0 0;
+  padding: 2rem;
+}
+.achgrid {
+  gap: 1rem;
+}
+.btn.on {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn.fbstar.on {
+  background: var(--sun);
+  color: var(--on-accent);
+  border-color: transparent;
+}
+.panel .btn.lime {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.panel .btn.pink,
+.panel .btn.cyan {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+.view:not(#view-home) .panel {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  text-align: center;
+}
+.view:not(#view-home) .panel > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.view:not(#view-home) .panel > * + * {
+  margin-top: 1.75rem !important;
+}
+.view:not(#view-home) .panel > h2 + .sub {
+  margin-top: 0.6rem !important;
+}
+.view:not(#view-home) .panel > h2 {
+  font-size: 1.8rem;
+}
+.view:not(#view-home) .sub {
+  max-width: 52ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+.view:not(#view-home) .row {
+  justify-content: center;
+  gap: 1rem;
+}
+#view-feedback .panel {
+  text-align: start;
+}
+#view-feedback .row {
+  justify-content: flex-start;
+}
+#view-feedback .sub {
+  margin-left: 0;
+  margin-right: 0;
+}
+#view-feedback .panel > .fblabel + * {
+  margin-top: 0.6rem !important;
+}
+.feed {
+  margin-top: var(--sec);
+  padding: 1.5rem;
+}
+.foot {
+  padding: 3rem 0 1rem;
+}
+.foot p {
+  margin-top: 1rem;
+}
+.app {
+  max-width: none;
+  padding-left: clamp(1rem, 4vw, 5rem);
+  padding-right: clamp(1rem, 4vw, 5rem);
+}
+#view-home .grid.cols3,
+#view-home .grid.steps {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.diffbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+}
+.difflabel {
+  font-weight: 700;
+  color: var(--muted);
+  margin-inline-end: 0.3rem;
+}
+.diffinfo {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-inline-start: 0.4rem;
+}
+.tabs {
+  display: none;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+  margin-top: 2rem;
+}
+.sidebar {
+  position: sticky;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--soft);
+}
+.sidegroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 1rem;
+}
+.sidetitle {
+  padding: 0 0.75rem 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.sidebtn {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  text-align: start;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+}
+.sidebtn::before {
+  content: attr(data-ico);
+  width: 1.6rem;
+  font-size: 1.15rem;
+  text-align: center;
+}
+.sidebtn:hover {
+  background: var(--surface-2);
+}
+.sidebtn.current {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 800;
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    margin-top: 1.25rem;
+  }
+  .sidebar {
+    position: static;
+    flex-direction: row;
+    max-height: none;
+    overflow-x: auto;
+    padding: 0.5rem;
+    gap: 0.4rem;
+  }
+  .sidegroup {
+    display: contents;
+  }
+  .sidetitle {
+    display: none;
+  }
+  .sidebtn {
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
 @media (max-width: 520px) {
   .app {
     padding: 0.7rem;
@@ -779,6 +1420,180 @@ html[lang="ar"] body * {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- polish pass ---------- */
+:root { --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); }
+body { min-height: 100dvh; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* one consistent keyboard focus ring */
+.btn:focus-visible, .cell:focus-visible, .mcard:focus-visible, .sidebtn:focus-visible,
+input:focus-visible, textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* hero: soft gradient + dot texture */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--primary) 20%, color-mix(in srgb, var(--primary) 78%, var(--pink)));
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to left, #000, transparent 65%);
+  mask-image: linear-gradient(to left, #000, transparent 65%);
+  pointer-events: none;
+}
+html[dir="rtl"] .hero::after {
+  -webkit-mask-image: linear-gradient(to right, #000, transparent 65%);
+  mask-image: linear-gradient(to right, #000, transparent 65%);
+}
+.hero > * { position: relative; z-index: 1; }
+
+/* sidebar: clear current-page marker */
+.sidebtn { position: relative; }
+.sidebtn.current::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--primary);
+}
+@media (max-width: 900px) {
+  .sidebtn.current::after { display: none; }
+  .sidebar { scrollbar-width: none; }
+}
+
+/* cards: hover only where hover exists */
+@media (hover: none) {
+  .gamecard:hover { transform: none; box-shadow: var(--soft); }
+}
+.gamecard:focus-within { box-shadow: var(--soft-hover); }
+
+/* ---------- Arabic / RTL ---------- */
+html[lang="ar"] body { font-size: 18px; line-height: 1.85; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { line-height: 1.4; }
+html[lang="ar"] .hero h2 { line-height: 1.35; }
+html[lang="ar"] .chip, html[lang="ar"] .btn { line-height: 1.5; }
+.modalbox ul { padding-left: 0; padding-inline-start: 1.2rem; }
+@keyframes slide-rtl {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (min-width: 521px) {
+  .toasts { right: auto; inset-inline-end: 1rem; }
+}
+html[dir="rtl"] .toast { animation-name: slide-rtl; }
+
+/* ---------- snake ---------- */
+#snCanvas {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  touch-action: none;
+}
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-areas: ". u ." "l . r" ". d .";
+  gap: 8px;
+  justify-content: center;
+  direction: ltr;
+}
+.dpad .btn { height: 56px; padding: 0; font-size: 1.2rem; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .dpad { display: none; }
+}
+
+/* ---------- compact home (CrazyGames-style tiles) ---------- */
+.layout { margin-top: 1rem; }
+.xpbar { margin-bottom: 1rem; }
+.top { padding: 0.75rem 1.2rem; margin-bottom: 1rem; }
+[hidden] { display: none !important; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.5rem;
+  row-gap: 0.2rem;
+  align-items: center;
+  padding: 1.1rem 1.4rem;
+  border-radius: 20px;
+}
+.hero h2 { grid-column: 1; font-size: clamp(1.3rem, 3vw, 1.75rem); margin: 0; }
+.hero p { display: none; }
+.hero .row { grid-column: 2; grid-row: 1; margin: 0; gap: 0.5rem; }
+.hero .btn.big { font-size: 0.95rem; padding: 0.5rem 1rem; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero .row { grid-column: 1; grid-row: auto; margin-top: 0.7rem; }
+}
+.sidebar > *, .sidebtn { flex-shrink: 0; }
+
+.homebar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1rem 0 0; }
+.homebar input {
+  flex: 1 1 220px; min-width: 0; font: inherit; padding: 0.55rem 1rem;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+}
+.homebar .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.homebar .btn.small { border-radius: 999px; }
+
+.section-title { font-size: 1.05rem; margin: 1.5rem 0 0.7rem; }
+#view-home .grid.cols3 {
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 0.8rem;
+  margin-top: 0 !important;
+}
+.gamecard {
+  position: relative; aspect-ratio: 1; padding: 0; gap: 0; overflow: hidden;
+  justify-content: flex-end; cursor: pointer; border: none; border-radius: 18px;
+  --g1: #ff9a62; --g2: #ff4f7a;
+}
+.gamecard:nth-child(6n+2) { --g1: #6c8cff; --g2: #7b5cff; }
+.gamecard:nth-child(6n+3) { --g1: #34d399; --g2: #1fa8a0; }
+.gamecard:nth-child(6n+4) { --g1: #ffc247; --g2: #ff8a3d; }
+.gamecard:nth-child(6n+5) { --g1: #4cc3ff; --g2: #3b82f6; }
+.gamecard:nth-child(6n+6) { --g1: #c084fc; --g2: #ff6b9d; }
+.gamecard .ico {
+  position: absolute; inset: 0; width: auto; height: auto; border-radius: 0;
+  background: linear-gradient(135deg, var(--g1), var(--g2));
+  font-size: clamp(2.2rem, 4vw, 3rem); padding-bottom: 1.4rem;
+}
+.gamecard h3 {
+  position: relative; z-index: 1; margin: 0; padding: 1.2rem 0.65rem 0.55rem;
+  color: #fff; font-size: 0.85rem; font-weight: 700; text-align: start;
+  background: linear-gradient(to top, rgba(10, 12, 30, 0.8), transparent);
+}
+.gamecard p { display: none; }
+.gamecard .row { margin: 0; display: block; }
+.gamecard .btn.lime {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; border: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+}
+.gamecard .btn.ghost {
+  position: absolute; top: 0.5rem; inset-inline-end: 0.5rem; z-index: 2;
+  width: 26px; height: 26px; padding: 0; font-size: 0; border-radius: 50%;
+  background: rgba(10, 12, 30, 0.35); border: none; color: #fff; opacity: 0; transition: opacity 0.15s ease;
+}
+.gamecard .btn.ghost::before { content: "?"; font-size: 0.85rem; font-weight: 800; }
+.gamecard:hover .btn.ghost, .gamecard:focus-within .btn.ghost { opacity: 1; }
+@media (hover: none) { .gamecard .btn.ghost { opacity: 0.85; } }
+.gamecard:has(.btn.lime:focus-visible) { box-shadow: var(--ring); }
+#view-home .panel { margin: 1.5rem 0 0; padding: 1.25rem; }
 </style>
 <script data-goatcounter="https://pixelplayground.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -789,7 +1604,7 @@ html[lang="ar"] body * {
       <div class="logo">🎮</div>
       <div>
         <h1>Pixel Playground</h1>
-        <p>Twelve mini games. Every button talks back.</p>
+        <p>Thirteen mini games. Every button talks back.</p>
       </div>
     </div>
     <div class="hud">
@@ -815,23 +1630,67 @@ html[lang="ar"] body * {
     <button class="btn tab" data-action="nav" data-view="whack">Whack-a-mole</button>
     <button class="btn tab" data-action="nav" data-view="simon">Simon says</button>
     <button class="btn tab" data-action="nav" data-view="react">Reaction test</button>
+    <button class="btn tab" data-action="nav" data-view="snake">Snake</button>
     <button class="btn tab" data-action="nav" data-view="runaway">Runaway button</button>
     <button class="btn tab" data-action="nav" data-view="rock">Pet rock</button>
     <button class="btn tab" data-action="nav" data-view="pizza">Cursed pizza</button>
+    <button class="btn tab" data-action="nav" data-view="feedback">Feedback</button>
     <button class="btn tab" data-action="nav" data-view="settings">Settings</button>
   </nav>
 
+  <div class="layout">
+  <aside class="sidebar" aria-label="Games">
+    <button class="sidebtn current" data-ico="🏠" data-action="nav" data-view="home">Home</button>
+    <div class="sidegroup">
+      <div class="sidetitle">Classic games</div>
+      <button class="sidebtn" data-ico="❌" data-action="nav" data-view="ttt">Tic-tac-toe</button>
+      <button class="sidebtn" data-ico="🧠" data-action="nav" data-view="mem">Memory</button>
+      <button class="sidebtn" data-ico="⚡" data-action="nav" data-view="frenzy">Click frenzy</button>
+      <button class="sidebtn" data-ico="🔢" data-action="nav" data-view="guess">Number guess</button>
+      <button class="sidebtn" data-ico="✂️" data-action="nav" data-view="rps">Rock paper scissors</button>
+      <button class="sidebtn" data-ico="🎲" data-action="nav" data-view="dice">Lucky dice</button>
+    </div>
+    <div class="sidegroup">
+      <div class="sidetitle">Skill challenges</div>
+      <button class="sidebtn" data-ico="🐹" data-action="nav" data-view="whack">Whack-a-mole</button>
+      <button class="sidebtn" data-ico="🎵" data-action="nav" data-view="simon">Simon says</button>
+      <button class="sidebtn" data-ico="⏱️" data-action="nav" data-view="react">Reaction test</button>
+      <button class="sidebtn" data-ico="🐍" data-action="nav" data-view="snake">Snake</button>
+    </div>
+    <div class="sidegroup">
+      <div class="sidetitle">Just for laughs</div>
+      <button class="sidebtn" data-ico="🏃" data-action="nav" data-view="runaway">Runaway button</button>
+      <button class="sidebtn" data-ico="🪨" data-action="nav" data-view="rock">Pet rock</button>
+      <button class="sidebtn" data-ico="🍕" data-action="nav" data-view="pizza">Cursed pizza</button>
+    </div>
+    <div class="sidegroup">
+      <div class="sidetitle">More</div>
+      <button class="sidebtn" data-ico="💬" data-action="nav" data-view="feedback">Feedback</button>
+      <button class="sidebtn" data-ico="⚙️" data-action="nav" data-view="settings">Settings</button>
+    </div>
+  </aside>
   <main>
     <section class="view active" id="view-home">
       <div class="hero">
-        <h2>Press anything.<br>Something happens.</h2>
-        <p>Pick a game, earn XP and coins, and unlock badges. Not sure where to start? Let the arcade choose.</p>
+        <h2>Free mini games.<span> </span>Pick one and play.</h2>
+        <p>13 games that run right here in your browser. No download and no sign-up. Just tap Play on any game below.</p>
         <div class="row">
           <button class="btn pink big" data-action="surprise">Surprise me</button>
           <button class="btn ghost" data-action="fact">Gamer fact</button>
           <button class="btn ghost" data-action="bonus">Claim daily bonus</button>
         </div>
       </div>
+
+      <div class="homebar">
+        <input type="text" id="gameSearch" autocomplete="off" aria-label="Search games" data-ph="Search games" data-ph-ar="ابحث عن لعبة" placeholder="Search games">
+        <div class="chips" id="homeCats">
+          <button class="btn small on" data-action="home-cat" data-c="-1">All</button>
+          <button class="btn small ghost" data-action="home-cat" data-c="0">Classic games</button>
+          <button class="btn small ghost" data-action="home-cat" data-c="1">Skill challenges</button>
+          <button class="btn small ghost" data-action="home-cat" data-c="2">Just for laughs</button>
+        </div>
+      </div>
+      <p class="sub" id="homeEmpty" hidden>No games match. Try another word.</p>
 
       <div class="grid cols3">
         <article class="gamecard">
@@ -918,6 +1777,15 @@ html[lang="ar"] body * {
             <button class="btn ghost small" data-action="help" data-game="react">Rules</button>
           </div>
         </article>
+        <article class="gamecard">
+          <div class="ico">🐍</div>
+          <h3>Snake</h3>
+          <p>Big arena at first. Every bite makes it faster and tighter.</p>
+          <div class="row">
+            <button class="btn lime small" data-action="nav" data-view="snake">Play</button>
+            <button class="btn ghost small" data-action="help" data-game="snake">Rules</button>
+          </div>
+        </article>
       </div>
 
       <div class="grid cols3" style="margin-top:1.25rem">
@@ -961,9 +1829,10 @@ html[lang="ar"] body * {
       <div class="panel">
         <h2>Tic-tac-toe</h2>
         <p class="sub">You are X. The bot is O.</p>
+        <div class="diffbar" data-g="ttt"></div>
         <div class="row center">
-          <button class="btn small on" id="btnEasy" data-action="ttt-easy">Easy bot</button>
-          <button class="btn small" id="btnHard" data-action="ttt-hard">Hard bot</button>
+          
+          
           <button class="btn small pink" data-action="ttt-new">New round</button>
           <button class="btn small ghost" data-action="help" data-game="ttt">Rules</button>
         </div>
@@ -981,6 +1850,7 @@ html[lang="ar"] body * {
       <div class="panel">
         <h2>Memory</h2>
         <p class="sub">Flip two cards. Matching pairs stay open.</p>
+        <div class="diffbar" data-g="mem"></div>
         <div class="row center">
           <button class="btn small pink" data-action="mem-new">Shuffle</button>
           <button class="btn small cyan" data-action="mem-peek">Peek (3 coins)</button>
@@ -989,7 +1859,7 @@ html[lang="ar"] body * {
         <div class="memgrid" id="memGrid"></div>
         <div class="scoreline">
           <span>Moves <b id="memMoves">0</b></span>
-          <span>Pairs <b id="memPairs">0</b>/8</span>
+          <span>Pairs <b id="memPairs">0</b>/<b id="memTotal">8</b></span>
           <span>Best <b id="memBest">-</b></span>
         </div>
         <div class="status" id="memStatus"></div>
@@ -999,7 +1869,8 @@ html[lang="ar"] body * {
     <section class="view" id="view-frenzy">
       <div class="panel">
         <h2>Click frenzy</h2>
-        <p class="sub">Press start, then click as fast as you can for ten seconds.</p>
+        <p class="sub">Press start, then click as fast as you can before the timer runs out.</p>
+        <div class="diffbar" data-g="frenzy"></div>
         <div class="frenzy">
           <div class="count" id="frCount">0</div>
           <div class="meter"><div id="frMeter"></div></div>
@@ -1020,7 +1891,8 @@ html[lang="ar"] body * {
     <section class="view" id="view-guess">
       <div class="panel">
         <h2>Number guess</h2>
-        <p class="sub">I picked a number from 1 to 100. Use the pad, then press Guess.</p>
+        <p class="sub">I picked a secret number. Use the pad, then press Guess.</p>
+        <div class="diffbar" data-g="guess"></div>
         <div class="display" id="gsDisplay">_</div>
         <div class="pad" id="gsPad">
           <button class="btn" data-action="gs-pad" data-key="1">1</button>
@@ -1053,6 +1925,7 @@ html[lang="ar"] body * {
       <div class="panel">
         <h2>Rock paper scissors</h2>
         <p class="sub">Choose your weapon. Three wins in a row unlocks a badge.</p>
+        <div class="diffbar" data-g="rps"></div>
         <div class="arena">
           <span id="rpsYou">❔</span>
           <span>vs</span>
@@ -1080,6 +1953,7 @@ html[lang="ar"] body * {
       <div class="panel">
         <h2>Lucky dice</h2>
         <p class="sub">Doubles pay coins. A snake eyes roll pays big.</p>
+        <div class="diffbar" data-g="dice"></div>
         <div class="dicebox">
           <span class="die" id="die1">⚀</span>
           <span class="die" id="die2">⚀</span>
@@ -1101,6 +1975,7 @@ html[lang="ar"] body * {
       <div class="panel">
         <h2>Whack-a-mole</h2>
         <p class="sub">Moles pop up for a split second. Hit them fast.</p>
+        <div class="diffbar" data-g="whack"></div>
         <div class="row center">
           <button class="btn lime" data-action="wh-start">Start</button>
           <button class="btn ghost small" data-action="help" data-game="whack">Rules</button>
@@ -1121,6 +1996,7 @@ html[lang="ar"] body * {
       <div class="panel">
         <h2>Simon says</h2>
         <p class="sub">Repeat the pattern. It gets one step longer each round.</p>
+        <div class="diffbar" data-g="simon"></div>
         <div class="row center">
           <button class="btn lime" data-action="si-start">Start</button>
           <button class="btn ghost small" data-action="help" data-game="simon">Rules</button>
@@ -1140,6 +2016,7 @@ html[lang="ar"] body * {
       <div class="panel">
         <h2>Reaction test</h2>
         <p class="sub">Click the box to arm it. When it turns green, click again as fast as you can.</p>
+        <div class="diffbar" data-g="react"></div>
         <button class="btn reaction" id="reArea" data-action="re-area">Click to start</button>
         <div class="scoreline">
           <span>Last <b id="reLast">-</b></span>
@@ -1155,6 +2032,7 @@ html[lang="ar"] body * {
       <div class="panel">
         <h2>Runaway button</h2>
         <p class="sub">This button has trust issues. Catch it before 15 seconds run out.</p>
+        <div class="diffbar" data-g="runaway"></div>
         <div class="row center">
           <button class="btn lime" data-action="rb-start">Start</button>
           <button class="btn ghost small" data-action="help" data-game="runaway">Rules</button>
@@ -1175,6 +2053,7 @@ html[lang="ar"] body * {
       <div class="panel">
         <h2>Pet rock</h2>
         <p class="sub">Meet Rocky. Keep him happy. Nobody can tell if it works.</p>
+        <div class="diffbar" data-g="rock"></div>
         <div class="rock" id="rockFace">🪨</div>
         <div class="bar"><div id="rockBar"></div></div>
         <div class="status" id="rockMood"></div>
@@ -1196,6 +2075,7 @@ html[lang="ar"] body * {
       <div class="panel">
         <h2>Cursed pizza</h2>
         <p class="sub">Reach 70 to 100 chaos for a perfectly cursed pizza. Go past 100 and it explodes.</p>
+        <div class="diffbar" data-g="pizza"></div>
         <div class="pizza" id="pzPie">🍕</div>
         <div class="bar"><div id="pzBar"></div></div>
         <div class="status" id="pzStatus">Chaos 0. Add a topping.</div>
@@ -1208,6 +2088,64 @@ html[lang="ar"] body * {
         <div class="scoreline" style="margin-top:0.8rem">
           <span>Cursed pizzas served <b id="pzWins">0</b></span>
         </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-snake">
+      <div class="panel">
+        <h2>Snake</h2>
+        <p class="sub">Eat to grow. Every bite makes the snake faster and the arena smaller. Use arrow keys, WASD or swipe.</p>
+        <div class="row center">
+          <button class="btn lime" id="snStartBtn" data-action="sn-start">Start</button>
+          <button class="btn ghost" id="snPause" data-action="sn-pause" disabled>Pause</button>
+          <button class="btn ghost small" data-action="help" data-game="snake">Rules</button>
+        </div>
+        <canvas id="snCanvas" width="520" height="520" role="img" aria-label="Snake"></canvas>
+        <div class="status" id="snStatus">Press Start.</div>
+        <div class="scoreline">
+          <span>Score <b id="snScore">0</b></span>
+          <span>Arena <b id="snSize">26×26</b></span>
+          <span>Speed <b id="snSpeed">1.0×</b></span>
+          <span>Best <b id="snBest">0</b></span>
+        </div>
+        <div class="dpad">
+          <button class="btn ghost" data-action="sn-dir" data-d="up" aria-label="Up" style="grid-area:u">▲</button>
+          <button class="btn ghost" data-action="sn-dir" data-d="left" aria-label="Left" style="grid-area:l">◀</button>
+          <button class="btn ghost" data-action="sn-dir" data-d="right" aria-label="Right" style="grid-area:r">▶</button>
+          <button class="btn ghost" data-action="sn-dir" data-d="down" aria-label="Down" style="grid-area:d">▼</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-feedback">
+      <div class="panel">
+        <h2>Your feedback</h2>
+        <p class="sub">Tell us what you liked, what confused you, or what to add. We read every message.</p>
+        <span class="fblabel">What kind of message is it?</span>
+        <div class="row" id="fbTypes">
+          <button class="btn small on" data-action="fb-type" data-t="Suggestion">Suggestion</button>
+          <button class="btn small ghost" data-action="fb-type" data-t="Problem">Problem</button>
+          <button class="btn small ghost" data-action="fb-type" data-t="Compliment">Compliment</button>
+        </div>
+        <span class="fblabel">How do you rate the site?</span>
+        <div class="row" id="fbStars">
+          <button class="btn ghost fbstar" data-action="fb-star" data-n="1" aria-label="1">★</button>
+          <button class="btn ghost fbstar" data-action="fb-star" data-n="2" aria-label="2">★</button>
+          <button class="btn ghost fbstar" data-action="fb-star" data-n="3" aria-label="3">★</button>
+          <button class="btn ghost fbstar" data-action="fb-star" data-n="4" aria-label="4">★</button>
+          <button class="btn ghost fbstar" data-action="fb-star" data-n="5" aria-label="5">★</button>
+        </div>
+        <label class="fblabel" for="fbMsg">Your message</label>
+        <textarea class="fbtext" id="fbMsg" maxlength="1000" placeholder="Write your opinion here..." data-ph="Write your opinion here..." data-ph-ar="اكتب رأيك هنا..."></textarea>
+        <label class="fblabel" for="fbName">Name or contact (optional)</label>
+        <input type="text" id="fbName" maxlength="80">
+        <input type="text" class="fbtrap" id="fbTrap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row" style="margin-top:1.2rem">
+          <button class="btn lime" data-action="fb-send">Send feedback</button>
+          <span class="fbcount" id="fbCount">0 / 1000</span>
+        </div>
+        <div class="status" id="fbStatus"></div>
+        <p class="sub">Please do not write passwords or private information.</p>
       </div>
     </section>
 
@@ -1224,20 +2162,22 @@ html[lang="ar"] body * {
       </div>
     </section>
   </main>
+  </div>
 
   <aside class="feed">
     <div class="feedhead">
       <h3>Click feed</h3>
       <div class="row">
-        <button class="btn small ghost" data-action="feed-toggle">Hide</button>
+        <button class="btn small ghost" data-action="feed-toggle">Show</button>
         <button class="btn small ghost" data-action="feed-clear">Clear</button>
       </div>
     </div>
-    <ul class="feedlist" id="feedList"></ul>
+    <ul class="feedlist collapsed" id="feedList"></ul>
   </aside>
 
   <footer class="foot">
     <button class="btn small ghost" data-action="top">Back to top</button>
+    <button class="btn small cyan" data-action="nav" data-view="feedback">Send feedback</button>
     <p>Pixel Playground keeps your progress in this browser only.</p>
   </footer>
 </div>
@@ -1281,8 +2221,10 @@ html[lang="ar"] body * {
     simonLvl: 1,
     runBest: 0,
     lang: "en",
+    diff: { ttt: 1, mem: 1, frenzy: 1, guess: 1, rps: 1, dice: 0, whack: 0, simon: 0, react: 1, runaway: 1, rock: 1, pizza: 1 },
     rockPets: 0,
-    pizzaWins: 0
+    pizzaWins: 0,
+    snakeBest: 0
   };
 
   function load() {
@@ -1399,6 +2341,7 @@ html[lang="ar"] body * {
     { id: "runaway", icon: "🏃", name: "Coward catcher", desc: "Catch the button 8 times", test: function () { return state.runBest >= 8; } },
     { id: "rock", icon: "🪨", name: "Rock whisperer", desc: "Share 20 moments with Rocky", test: function () { return state.rockPets >= 20; } },
     { id: "pizza", icon: "🍕", name: "Chaos chef", desc: "Serve a perfectly cursed pizza", test: function () { return state.pizzaWins >= 1; } },
+    { id: "snake", icon: "🐍", name: "Snake charmer", desc: "Eat 10 apples in Snake", test: function () { return state.snakeBest >= 10; } },
     { id: "rich", icon: "🪙", name: "Pocket change", desc: "Hold 25 coins", test: function () { return state.coins >= 25; } }
   ];
 
@@ -1470,15 +2413,16 @@ html[lang="ar"] body * {
     stopBg();
     $$(".view").forEach(function (v) { v.classList.remove("active"); });
     $("#view-" + view).classList.add("active");
-    $$(".tab").forEach(function (t) {
+    $$(".tab, .sidebtn").forEach(function (t) {
       t.classList.toggle("current", t.getAttribute("data-view") === view);
     });
+    if (view === "snake") { snInfo(); snUi(); snDraw(true); }
   }
 
   var helpText = {
     ttt: ["Tic-tac-toe", "<ul><li>Tap a square to place an X.</li><li>Get three in a row to win.</li><li>Hard bot never loses, so a draw is a good result.</li></ul>"],
     mem: ["Memory", "<ul><li>Flip two cards per turn.</li><li>Matches stay open.</li><li>Fewer moves means more XP.</li><li>Peek costs 3 coins and shows the board briefly.</li></ul>"],
-    frenzy: ["Click frenzy", "<ul><li>Press Start to begin a ten second timer.</li><li>Click the big button as often as you can.</li><li>50 or more unlocks a badge.</li></ul>"],
+    frenzy: ["Click frenzy", "<ul><li>Press Start to begin the timer.</li><li>Click the big button as often as you can.</li><li>50 or more unlocks a badge.</li></ul>"],
     guess: ["Number guess", "<ul><li>Type a number with the pad.</li><li>Press Guess to get higher or lower.</li><li>Hints cost 2 coins.</li></ul>"],
     rps: ["Rock paper scissors", "<ul><li>Rock beats scissors.</li><li>Scissors beat paper.</li><li>Paper beats rock.</li></ul>"],
     whack: ["Whack-a-mole", "<ul><li>Press Start for a 20 second round.</li><li>Tap each mole as it appears.</li><li>Missing a hole costs a point.</li><li>Reach the goal to unlock the next level: more holes and faster moles.</li></ul>"],
@@ -1487,7 +2431,8 @@ html[lang="ar"] body * {
     runaway: ["Runaway button", "<ul><li>Press Start for a 15 second chase.</li><li>Click the button to catch it.</li><li>It hops away, and gets better at dodging the more you catch.</li></ul>"],
     rock: ["Pet rock", "<ul><li>Pet, feed, walk or sing to Rocky.</li><li>Ignoring him makes him sulk.</li><li>He is a rock, so results are hard to measure.</li></ul>"],
     pizza: ["Cursed pizza", "<ul><li>Each topping adds chaos.</li><li>Serve between 70 and 100 for a perfectly cursed pizza.</li><li>Over 100 and the pizza explodes.</li></ul>"],
-    dice: ["Lucky dice", "<ul><li>Roll two dice.</li><li>Doubles pay 3 coins.</li><li>Snake eyes pays 10.</li></ul>"]
+    snake: ["Snake", "<ul><li>Press Start, then steer with the arrow keys, WASD or a swipe.</li><li>Eat apples to grow and score.</li><li>Every apple makes the snake faster.</li><li>Every 3 apples the arena shrinks. A flashing red border warns you first.</li><li>A golden star shows up now and then. Grab it within 6 seconds for 3 points and extra growth.</li><li>Press P or the Pause button to take a break.</li><li>Hitting a wall or your own tail ends the run.</li></ul>"],
+    dice: ["Lucky dice", "<ul><li>Roll two dice.</li><li>Doubles pay 3 coins.</li><li>Snake eyes pays 10.</li><li>Harder modes cost coins per roll.</li></ul>"]
   };
 
   function openModal(game) {
@@ -1528,7 +2473,8 @@ html[lang="ar"] body * {
   function botMove() {
     var free = [];
     for (var i = 0; i < 9; i++) { if (!ttt.board[i]) { free.push(i); } }
-    if (!ttt.hard) { return free[Math.floor(Math.random() * free.length)]; }
+    var dd = state.diff.ttt;
+    if (dd === 0 || (dd === 1 && Math.random() < 0.5)) { return free[Math.floor(Math.random() * free.length)]; }
     var bestScore = -2;
     var pick = free[0];
     free.forEach(function (i) {
@@ -1600,7 +2546,7 @@ html[lang="ar"] body * {
   }
 
   /* ---------- memory ---------- */
-  var FACES = ["🚀", "👾", "🕹️", "🎲", "🏆", "⚡", "🧩", "🎯"];
+  var FACES = ["🔥", "🍀", "🚀", "👾", "🕹️", "🎲", "🏆", "⚡", "🧩", "🎯"];
   var mem = { cards: [], open: [], lock: false, moves: 0, pairs: 0 };
 
   function shuffle(a) {
@@ -1625,10 +2571,15 @@ html[lang="ar"] body * {
     });
     $("#memMoves").textContent = mem.moves;
     $("#memPairs").textContent = mem.pairs;
+    $("#memTotal").textContent = mem.total || 8;
   }
 
   function memNew() {
-    var faces = shuffle(FACES.concat(FACES));
+    var MEM_PAIRS = [6, 8, 10];
+    var mn = MEM_PAIRS[state.diff.mem];
+    mem.total = mn;
+    var pool = FACES.slice(0, mn);
+    var faces = shuffle(pool.concat(pool));
     mem.cards = faces.map(function (f) { return { face: f, up: false, done: false }; });
     mem.open = [];
     mem.lock = false;
@@ -1655,7 +2606,7 @@ html[lang="ar"] body * {
         mem.pairs++;
         mem.open = [];
         say("Match! " + a.face, "good");
-        if (mem.pairs === 8) { memWin(); }
+        if (mem.pairs === mem.total) { memWin(); }
       } else {
         mem.lock = true;
         say("No match. Remember those.", "bad");
@@ -1706,7 +2657,7 @@ html[lang="ar"] body * {
     clearInterval(fr.timer);
     fr.running = false;
     state.frRuns++;
-    var rate = (fr.count / 10).toFixed(1);
+    var rate = (fr.count / [15, 10, 7][state.diff.frenzy]).toFixed(1);
     if (fr.count > state.frBest) { state.frBest = fr.count; }
     addXp(Math.min(60, fr.count));
     addCoins(Math.floor(fr.count / 10));
@@ -1726,7 +2677,7 @@ html[lang="ar"] body * {
     $("#frStatus").textContent = "GO!";
     say("Frenzy started. Ten seconds!", "good");
     fr.timer = setInterval(function () {
-      fr.left--;
+      fr.left -= [0.667, 1, 1.43][state.diff.frenzy];
       $("#frMeter").style.width = fr.left + "%";
       if (fr.left <= 0) { frStop(); }
     }, 100);
@@ -1755,7 +2706,7 @@ html[lang="ar"] body * {
   var gs = { secret: 0, input: "", tries: 0, done: false };
 
   function gsNew() {
-    gs.secret = 1 + Math.floor(Math.random() * 100);
+    gs.secret = 1 + Math.floor(Math.random() * [50, 100, 500][state.diff.guess]);
     gs.input = "";
     gs.tries = 0;
     gs.done = false;
@@ -1776,7 +2727,7 @@ html[lang="ar"] body * {
   function gsGuess() {
     if (gs.done) { say("Solved already. Press New number.", "info"); return; }
     var n = parseInt(gs.input, 10);
-    if (!n || n < 1 || n > 100) { say("Enter a number from 1 to 100.", "bad"); return; }
+    if (!n || n < 1 || n > [50, 100, 500][state.diff.guess]) { say("Enter a number in the allowed range.", "bad"); return; }
     gs.tries++;
     $("#gsTries").textContent = gs.tries;
     gs.input = "";
@@ -1812,10 +2763,13 @@ html[lang="ar"] body * {
   var ICON = { rock: "🪨", paper: "📄", scissors: "✂️" };
   var BEATS = { rock: "scissors", paper: "rock", scissors: "paper" };
   var rpsStreak = 0;
+  var rpsLast = null;
 
   function rpsPick(p) {
     var opts = ["rock", "paper", "scissors"];
-    var bot = opts[Math.floor(Math.random() * 3)];
+    var COUNTER = { rock: "paper", paper: "scissors", scissors: "rock" };
+    var bot = (rpsLast && Math.random() < [0, 0.35, 0.65][state.diff.rps]) ? COUNTER[rpsLast] : opts[Math.floor(Math.random() * 3)];
+    rpsLast = p;
     $("#rpsYou").textContent = ICON[p];
     $("#rpsBot").textContent = ICON[bot];
     if (p === bot) {
@@ -1848,6 +2802,9 @@ html[lang="ar"] body * {
   var FACE = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
 
   function diceRoll() {
+    var cost = [0, 1, 2][state.diff.dice];
+    if (cost && state.coins < cost) { say("You need " + cost + " coins to roll. Switch to Easy to play free.", "bad"); return; }
+    if (cost) { addCoins(-cost); }
     var a = 1 + Math.floor(Math.random() * 6);
     var b = 1 + Math.floor(Math.random() * 6);
     var d1 = $("#die1");
@@ -2172,7 +3129,7 @@ html[lang="ar"] body * {
         re.t0 = performance.now();
         a.className = "btn reaction go";
         a.textContent = "CLICK NOW!";
-      }, 1000 + Math.random() * 2500);
+      }, [1000 + Math.random() * 1500, 1000 + Math.random() * 2500, 800 + Math.random() * 5000][state.diff.react]);
     } else if (re.s === "wait") {
       clearTimeout(re.to);
       re.s = "idle";
@@ -2202,6 +3159,7 @@ html[lang="ar"] body * {
       $("#reArea").textContent = "Click to start";
     }
     si.on = false;
+    if (sn.run) { snHalt(); $("#snStatus").textContent = "Round cancelled."; snDraw(); }
   }
 
   /* ---------- runaway button ---------- */
@@ -2248,7 +3206,7 @@ html[lang="ar"] body * {
       $("#rbTime").textContent = rb.left;
       if (rb.left <= 0) { rbEnd(); }
     }, 1000);
-    rb.hop = setInterval(rbMove, 900);
+    rb.hop = setInterval(rbMove, [1200, 900, 600][state.diff.runaway]);
   }
 
   function rbCatch() {
@@ -2281,7 +3239,8 @@ html[lang="ar"] body * {
 
   function rockAct(k) {
     var lines = ROCK_SAY[k];
-    rock.joy = Math.max(0, Math.min(100, rock.joy + ROCK_JOY[k] + Math.floor(Math.random() * 7) - 3));
+    var jg = ROCK_JOY[k] * (ROCK_JOY[k] > 0 ? [1.4, 1, 0.6][state.diff.rock] : [0.6, 1, 1.4][state.diff.rock]);
+    rock.joy = Math.max(0, Math.min(100, Math.round(rock.joy + jg + Math.floor(Math.random() * 7) - 3)));
     state.rockPets++;
     addXp(2);
     if (state.rockPets % 10 === 0) { addCoins(1); }
@@ -2327,7 +3286,7 @@ html[lang="ar"] body * {
   function pzAdd(i) {
     if (pz.done) { say("That pizza is finished. Press New pizza.", "info"); return; }
     var o = TOP[i];
-    pz.chaos += o.c;
+    pz.chaos += Math.round(o.c * [0.7, 1, 1.3][state.diff.pizza]);
     pz.pie += o.e;
     beep(200 + pz.chaos * 4, 0.07);
     if (pz.chaos > 100) {
@@ -2372,10 +3331,484 @@ html[lang="ar"] body * {
     say("Fresh dough. Fresh bad ideas.", "info");
   }
 
+  /* ---------- feedback ---------- */
+  var FEEDBACK_KEY = ""; /* paste your free Web3Forms access key between the quotes */
+  var FEEDBACK_URL = "https://formsubmit.co/ajax/syabdo865@email.com"; /* optional: another form service address, like a Formspree link */
+  var RPSW = { rock: "الحجر", paper: "الورقة", scissors: "المقص" };
+  var VIEWN = { ttt: "Tic-tac-toe", mem: "Memory", frenzy: "Click frenzy", guess: "Number guess", rps: "Rock paper scissors", dice: "Lucky dice", whack: "Whack-a-mole", simon: "Simon says", react: "Reaction test", runaway: "Runaway button", rock: "Pet rock", pizza: "Cursed pizza" };
+  var fb = { type: "Suggestion", rating: 0, busy: false };
+
+  var DIFF_NAMES = ["Easy", "Medium", "Hard"];
+  var DIFF_INFO = { mem: ["12 🃏", "16 🃏", "20 🃏"], frenzy: ["⏱ 15", "⏱ 10", "⏱ 7"], guess: ["1–50", "1–100", "1–500"] };
+
+  function diffRender() {
+    $$(".diffbar").forEach(function (bar) {
+      var g = bar.getAttribute("data-g");
+      bar.innerHTML = "";
+      var lab = document.createElement("span");
+      lab.className = "difflabel";
+      lab.textContent = "Difficulty";
+      bar.appendChild(lab);
+      DIFF_NAMES.forEach(function (n, i) {
+        var b = document.createElement("button");
+        b.className = "btn small " + (state.diff[g] === i ? "on" : "ghost");
+        b.setAttribute("data-action", "diff");
+        b.setAttribute("data-g", g);
+        b.setAttribute("data-d", i);
+        b.textContent = n;
+        bar.appendChild(b);
+      });
+      if (DIFF_INFO[g]) {
+        var s = document.createElement("span");
+        s.className = "diffinfo";
+        s.textContent = DIFF_INFO[g][state.diff[g]];
+        bar.appendChild(s);
+      }
+    });
+  }
+
+  function setDiff(g, d) {
+    var busy = (g === "whack" && wh.run) || (g === "frenzy" && fr.running) || (g === "runaway" && rb.run) || (g === "react" && re.s !== "idle");
+    if (busy) { say("Finish the round first.", "info"); return; }
+    state.diff[g] = d;
+    if (g === "ttt") { ttt.hard = d === 2; tttNew(); }
+    if (g === "mem") { memNew(); }
+    if (g === "guess") { gsNew(); }
+    if (g === "whack") {
+      wh.lvl = [1, 3, 5][d];
+      if (wh.lvl > state.whackLvl) { state.whackLvl = wh.lvl; }
+      $("#whStatus").textContent = "Press Start.";
+      whRender();
+    }
+    if (g === "simon") {
+      si.lvl = [1, 3, 5][d];
+      if (si.lvl > state.simonLvl) { state.simonLvl = si.lvl; }
+      si.on = false;
+      siBuild();
+      siInfo();
+      $("#siStatus").textContent = "Press Start.";
+    }
+    diffRender();
+    say("Difficulty: " + DIFF_NAMES[d] + ".", "info");
+  }
+
+  function fbSay(text, kind) {
+    $("#fbStatus").textContent = text;
+    say(text, kind);
+  }
+
+  function fbStars(n) {
+    fb.rating = n;
+    $$("#fbStars button").forEach(function (b, i) {
+      b.classList.toggle("on", i < n);
+      b.classList.toggle("ghost", i >= n);
+    });
+  }
+
+  function fbType(t, btn) {
+    fb.type = t;
+    $$("#fbTypes button").forEach(function (b) {
+      b.classList.toggle("on", b === btn);
+      b.classList.toggle("ghost", b !== btn);
+    });
+  }
+
+  function fbSend() {
+    if ($("#fbTrap").value) { return; }
+    var msg = $("#fbMsg").value.trim();
+    if (msg.length < 5) { fbSay("Please write a longer message first.", "bad"); return; }
+    var last = 0;
+    try { last = parseInt(localStorage.getItem(KEY + "-fb") || "0", 10); } catch (e) {}
+    if (Date.now() - last < 30000) { fbSay("Please wait a little before sending another message.", "info"); return; }
+    var endpoint = FEEDBACK_URL || (FEEDBACK_KEY ? "https://api.web3forms.com/submit" : "");
+    if (!endpoint) { fbSay("Sending is not set up yet. Please try again later.", "bad"); return; }
+    if (fb.busy) { return; }
+    fb.busy = true;
+    $("#fbStatus").textContent = "Sending...";
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ access_key: FEEDBACK_KEY, subject: "Pixel Playground feedback: " + fb.type, _subject: "Pixel Playground feedback: " + fb.type, from_name: "Pixel Playground", name: $("#fbName").value.trim() || "Visitor", type: fb.type, rating: fb.rating, language: state.lang, message: "Type: " + fb.type + "\nRating: " + fb.rating + "/5\nLanguage: " + state.lang + "\n\n" + msg })
+    }).then(function (r) {
+      if (!r.ok) { throw new Error("bad"); }
+      try { localStorage.setItem(KEY + "-fb", String(Date.now())); } catch (e) {}
+      $("#fbMsg").value = "";
+      $("#fbCount").textContent = "0 / 1000";
+      fbStars(0);
+      fbSay("Thank you! Your message was sent.", "good");
+      jingle("win");
+    }).catch(function () {
+      fbSay("Could not send your message. Please try again.", "bad");
+    }).then(function () { fb.busy = false; });
+  }
+
+
+  /* ---------- snake ---------- */
+  var SN = { N: 26, CELL: 20 };
+  var SN_DIRS = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
+  var SN_KEYS = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right" };
+  var snRM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var sn = {
+    run: false, paused: false, dead: false,
+    snake: [{ x: 12, y: 13 }, { x: 11, y: 13 }, { x: 10, y: 13 }], prev: null,
+    dir: SN_DIRS.right, queue: [], food: { x: 18, y: 13 }, gold: null, grow: 0,
+    score: 0, inset: 0, pend: null, warnAt: 0,
+    timer: 0, raf: 0, lastTick: 0, dur: 170, frozenT: 1, pauseAt: 0,
+    parts: [], shakeUntil: 0, lastFrame: 0, col: null, colAt: 0, status: "", ctx: null
+  };
+
+  function snDelay() { return Math.max(65, 170 - sn.score * 4); }
+  function snInsetFor(n) { return Math.min(8, Math.floor(n / 3)); }
+  function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function hex(c) { var m = /^#?([0-9a-f]{6})$/i.exec(c); if (!m) { return null; } var n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+  function mix(a, b, t) {
+    var A = hex(a), B = hex(b);
+    if (!A || !B) { return a; }
+    return "rgb(" + A.map(function (v, i) { return Math.round(v + (B[i] - v) * t); }).join(",") + ")";
+  }
+  function snSay(t) { sn.status = t; $("#snStatus").textContent = t; }
+
+  function snInfo() {
+    var side = SN.N - 2 * sn.inset;
+    $("#snScore").textContent = sn.score;
+    $("#snSize").textContent = side + "×" + side;
+    $("#snSpeed").textContent = (170 / snDelay()).toFixed(1) + "×";
+    $("#snBest").textContent = state.snakeBest;
+  }
+
+  function snUi() {
+    $("#snPause").disabled = !sn.run;
+    $("#snPause").textContent = sn.paused ? "Resume" : "Pause";
+    $("#snStartBtn").textContent = sn.run ? "Restart" : (sn.dead ? "Play again" : "Start");
+  }
+
+  function snFree() {
+    var lo = sn.pend !== null ? sn.pend : sn.inset, hi = SN.N - 1 - lo, taken = {};
+    sn.snake.forEach(function (c) { taken[c.x + "," + c.y] = true; });
+    if (sn.food) { taken[sn.food.x + "," + sn.food.y] = true; }
+    if (sn.gold) { taken[sn.gold.x + "," + sn.gold.y] = true; }
+    var free = [];
+    for (var y = lo; y <= hi; y++) {
+      for (var x = lo; x <= hi; x++) { if (!taken[x + "," + y]) { free.push({ x: x, y: y }); } }
+    }
+    return free;
+  }
+
+  function snFood() {
+    sn.food = null;
+    var f = snFree();
+    sn.food = f.length ? f[Math.floor(Math.random() * f.length)] : null;
+  }
+
+  function snGold() {
+    var f = snFree();
+    if (f.length < 6) { return; }
+    var c = f[Math.floor(Math.random() * f.length)];
+    sn.gold = { x: c.x, y: c.y, exp: Date.now() + 6000 };
+  }
+
+  function snBurst(x, y, color, n) {
+    if (snRM) { return; }
+    var now = performance.now();
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * 6.283, v = 40 + Math.random() * 110;
+      sn.parts.push({ x: (x + 0.5) * SN.CELL, y: (y + 0.5) * SN.CELL, vx: Math.cos(a) * v, vy: Math.sin(a) * v, born: now, life: 450 + Math.random() * 250, color: color });
+    }
+    snKick();
+  }
+
+  function snColors(force) {
+    var now = performance.now();
+    if (force || !sn.col || now - sn.colAt > 1000) {
+      sn.col = { walls: cssVar("--line"), hatch: cssVar("--muted"), a: cssVar("--surface-2"), b: cssVar("--surface"), edge: cssVar("--primary"), head: cssVar("--lime"), tail: cssVar("--cyan"), warn: cssVar("--danger"), sun: cssVar("--sun"), pink: cssVar("--pink") };
+      sn.colAt = now;
+    }
+    return sn.col;
+  }
+
+  function snDraw(force) {
+    if (!sn.ctx) { return; }
+    var c = sn.ctx, N = SN.N, S = SN.CELL, W = N * S, k = snColors(force);
+    var now = performance.now();
+    var dt = Math.min(0.05, (now - (sn.lastFrame || now)) / 1000);
+    sn.lastFrame = now;
+    c.setTransform(sn.dpr, 0, 0, sn.dpr, 0, 0);
+    c.clearRect(0, 0, W, W);
+    c.save();
+    if (now < sn.shakeUntil) {
+      var m = (sn.shakeUntil - now) / 350 * 6;
+      c.translate((Math.random() - 0.5) * m, (Math.random() - 0.5) * m);
+    }
+    /* walls with hatch */
+    c.fillStyle = k.walls;
+    c.fillRect(-10, -10, W + 20, W + 20);
+    c.save();
+    c.globalAlpha = 0.28;
+    c.strokeStyle = k.hatch;
+    c.lineWidth = 2;
+    c.beginPath();
+    for (var d = -W; d < W; d += 12) { c.moveTo(d, 0); c.lineTo(d + W, W); }
+    c.stroke();
+    c.restore();
+    /* arena */
+    var lo = sn.inset, hi = N - 1 - lo;
+    var flash = sn.pend !== null && Math.floor(Date.now() / 220) % 2 === 0;
+    for (var y = lo; y <= hi; y++) {
+      for (var x = lo; x <= hi; x++) {
+        c.fillStyle = (x + y) % 2 ? k.a : k.b;
+        c.fillRect(x * S, y * S, S, S);
+        if (sn.pend !== null && (x < sn.pend || y < sn.pend || x > N - 1 - sn.pend || y > N - 1 - sn.pend)) {
+          c.globalAlpha = flash ? 0.65 : 0.3;
+          c.fillStyle = k.warn;
+          c.fillRect(x * S, y * S, S, S);
+          c.globalAlpha = 1;
+        }
+      }
+    }
+    c.strokeStyle = k.edge;
+    c.lineWidth = 3;
+    c.strokeRect(lo * S + 1.5, lo * S + 1.5, (N - 2 * lo) * S - 3, (N - 2 * lo) * S - 3);
+    /* food */
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    if (sn.food) {
+      var sc = snRM ? 1 : 1 + 0.07 * Math.sin(now / 170);
+      c.font = Math.round(S * 0.85 * sc) + "px serif";
+      c.fillText("🍎", sn.food.x * S + S / 2, sn.food.y * S + S / 2 + 1);
+    }
+    if (sn.gold) {
+      var left = sn.gold.exp - Date.now();
+      if (left <= 0) { sn.gold = null; }
+      else if (left > 2000 || Math.floor(now / 140) % 2) {
+        var gx = sn.gold.x * S + S / 2, gy = sn.gold.y * S + S / 2;
+        c.globalAlpha = 0.35;
+        c.fillStyle = k.sun;
+        c.beginPath(); c.arc(gx, gy, S * 0.62, 0, 6.283); c.fill();
+        c.globalAlpha = 1;
+        c.font = Math.round(S * 0.95) + "px serif";
+        c.fillText("⭐", gx, gy + 1);
+      }
+    }
+    /* snake, smoothly interpolated between ticks */
+    var t = !sn.run ? 1 : sn.paused ? sn.frozenT : Math.min(1, (now - sn.lastTick) / sn.dur);
+    var prev = sn.prev || sn.snake, n = sn.snake.length, pts = [];
+    for (var i = 0; i < n; i++) {
+      var q = prev[Math.min(i, prev.length - 1)], r = sn.snake[i];
+      pts.push({ x: (q.x + (r.x - q.x) * t + 0.5) * S, y: (q.y + (r.y - q.y) * t + 0.5) * S });
+    }
+    c.lineCap = "round";
+    c.lineJoin = "round";
+    for (i = n - 1; i >= 1; i--) {
+      c.strokeStyle = mix(k.head, k.tail, i / Math.max(1, n - 1));
+      c.lineWidth = S * (0.8 - 0.32 * i / n);
+      c.beginPath();
+      c.moveTo(pts[i].x, pts[i].y);
+      c.lineTo(pts[i - 1].x, pts[i - 1].y);
+      c.stroke();
+    }
+    var hp = pts[0], dx = sn.dir.x, dy = sn.dir.y;
+    c.fillStyle = sn.dead ? k.warn : k.head;
+    c.beginPath(); c.arc(hp.x, hp.y, S * 0.48, 0, 6.283); c.fill();
+    for (var side = -1; side <= 1; side += 2) {
+      var ex = hp.x + dx * S * 0.14 - dy * side * S * 0.2, ey = hp.y + dy * S * 0.14 + dx * side * S * 0.2;
+      c.fillStyle = "#ffffff";
+      c.beginPath(); c.arc(ex, ey, S * 0.15, 0, 6.283); c.fill();
+      c.fillStyle = "#14122e";
+      c.beginPath(); c.arc(ex + dx * S * 0.04, ey + dy * S * 0.04, S * 0.075, 0, 6.283); c.fill();
+    }
+    /* particles */
+    for (i = sn.parts.length - 1; i >= 0; i--) {
+      var p = sn.parts[i], age = now - p.born;
+      if (age > p.life) { sn.parts.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      c.globalAlpha = 1 - age / p.life;
+      c.fillStyle = p.color;
+      c.beginPath(); c.arc(p.x, p.y, 3, 0, 6.283); c.fill();
+    }
+    c.globalAlpha = 1;
+    c.restore();
+  }
+
+  function snLoop() {
+    snDraw();
+    var busy = (sn.run && !sn.paused) || sn.parts.length || performance.now() < sn.shakeUntil;
+    sn.raf = busy ? requestAnimationFrame(snLoop) : 0;
+  }
+  function snKick() { if (!sn.raf) { sn.raf = requestAnimationFrame(snLoop); } }
+
+  function snHalt() {
+    sn.run = false;
+    sn.paused = false;
+    clearTimeout(sn.timer);
+    snUi();
+  }
+
+  function snStart() {
+    snHalt();
+    if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); }
+    var m = Math.floor(SN.N / 2);
+    sn.snake = [{ x: m, y: m }, { x: m - 1, y: m }, { x: m - 2, y: m }];
+    sn.prev = null;
+    sn.dir = SN_DIRS.right;
+    sn.queue = [];
+    sn.score = 0; sn.inset = 0; sn.pend = null; sn.grow = 0;
+    sn.gold = null; sn.dead = false; sn.parts = [];
+    snFood();
+    sn.run = true;
+    sn.dur = snDelay();
+    sn.lastTick = performance.now();
+    snSay("Go! Eat the apples.");
+    snInfo();
+    snUi();
+    sn.timer = setTimeout(snTick, sn.dur);
+    snKick();
+  }
+
+  function snPause() {
+    if (!sn.run) { return; }
+    if (!sn.paused) {
+      sn.paused = true;
+      clearTimeout(sn.timer);
+      sn.frozenT = Math.min(1, (performance.now() - sn.lastTick) / sn.dur);
+      sn.pauseAt = Date.now();
+      $("#snStatus").textContent = "Paused.";
+    } else {
+      sn.paused = false;
+      var gap = Date.now() - sn.pauseAt;
+      sn.warnAt += gap;
+      if (sn.gold) { sn.gold.exp += gap; }
+      sn.lastTick = performance.now() - sn.frozenT * sn.dur;
+      sn.timer = setTimeout(snTick, sn.dur * (1 - sn.frozenT));
+      $("#snStatus").textContent = sn.status;
+      snKick();
+    }
+    snUi();
+    snDraw();
+  }
+
+  function snTurn(name) {
+    if (!sn.run || sn.paused) { return; }
+    var d = SN_DIRS[name];
+    if (!d) { return; }
+    var last = sn.queue.length ? sn.queue[sn.queue.length - 1] : sn.dir;
+    if ((d.x === -last.x && d.y === -last.y) || (d.x === last.x && d.y === last.y)) { return; }
+    if (sn.queue.length < 2) { sn.queue.push(d); }
+  }
+
+  function snEnd(why) {
+    var s = sn.score;
+    snHalt();
+    sn.dead = true;
+    var nb = s > state.snakeBest;
+    if (nb) { state.snakeBest = s; }
+    addXp(s * 2);
+    addCoins(Math.floor(s / 2));
+    snSay(why + "! Score: " + s + "." + (nb && s > 0 ? " New best!" : ""));
+    beep(140, 0.35, "sawtooth");
+    if (!snRM) { sn.shakeUntil = performance.now() + 350; }
+    snInfo();
+    snUi();
+    snKick();
+    snDraw();
+    refresh();
+  }
+
+  function snTick() {
+    if (!sn.run || sn.paused) { return; }
+    var d = sn.queue.length ? sn.queue.shift() : sn.dir;
+    sn.dir = d;
+    var h = sn.snake[0], nx = h.x + d.x, ny = h.y + d.y;
+    var lo = sn.inset, hi = SN.N - 1 - lo;
+    if (nx < lo || ny < lo || nx > hi || ny > hi) { snEnd("Hit the wall"); return; }
+    if (sn.gold && Date.now() >= sn.gold.exp) { sn.gold = null; }
+    var eat = !!sn.food && nx === sn.food.x && ny === sn.food.y;
+    var star = !!sn.gold && nx === sn.gold.x && ny === sn.gold.y;
+    var growNow = eat || star || sn.grow > 0;
+    var body = growNow ? sn.snake : sn.snake.slice(0, -1);
+    for (var i = 0; i < body.length; i++) {
+      if (body[i].x === nx && body[i].y === ny) { snEnd("Bit your own tail"); return; }
+    }
+    sn.prev = sn.snake.map(function (c) { return { x: c.x, y: c.y }; });
+    sn.snake.unshift({ x: nx, y: ny });
+    if (!growNow) { sn.snake.pop(); }
+    else if (!eat && !star) { sn.grow--; }
+    var before = sn.score;
+    if (eat) { sn.score += 1; }
+    if (star) { sn.score += 3; sn.grow += 2; sn.gold = null; }
+    var k = snColors();
+    if (eat || star) {
+      snBurst(nx, ny, star ? k.sun : k.pink, star ? 18 : 10);
+      beep(520 + Math.min(sn.score, 30) * 12, star ? 0.12 : 0.05, "triangle");
+      var want = snInsetFor(sn.score);
+      if (want > (sn.pend !== null ? sn.pend : sn.inset)) {
+        sn.pend = want;
+        sn.warnAt = Date.now() + 1800;
+        snSay("The walls are closing in!");
+      }
+    }
+    if (eat) {
+      snFood();
+      if (!sn.gold && sn.score >= 4 && Math.random() < 0.3) { snGold(); }
+    }
+    if (sn.pend !== null && Date.now() >= sn.warnAt) {
+      sn.inset = sn.pend;
+      sn.pend = null;
+      var l2 = sn.inset, h2 = SN.N - 1 - l2;
+      if (nx < l2 || ny < l2 || nx > h2 || ny > h2) { snEnd("Crushed by the walls"); return; }
+      if (sn.gold && (sn.gold.x < l2 || sn.gold.y < l2 || sn.gold.x > h2 || sn.gold.y > h2)) { sn.gold = null; }
+      snSay("Arena shrunk. Keep going!");
+    }
+    if (!sn.food) { snEnd("Arena full, perfect run"); return; }
+    snInfo();
+    sn.dur = snDelay();
+    sn.lastTick = performance.now();
+    sn.timer = setTimeout(snTick, sn.dur);
+  }
+
+  (function snInit() {
+    var cv = $("#snCanvas");
+    sn.dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = cv.height = SN.N * SN.CELL * sn.dpr;
+    sn.ctx = cv.getContext("2d");
+    var sw = null;
+    cv.addEventListener("touchstart", function (e) { var t = e.changedTouches[0]; sw = { x: t.clientX, y: t.clientY }; }, { passive: true });
+    cv.addEventListener("touchend", function (e) {
+      if (!sw) { return; }
+      var t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+      sw = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { return; }
+      snTurn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"));
+    }, { passive: true });
+    document.addEventListener("keydown", function (e) {
+      if (!sn.run || e.ctrlKey || e.metaKey || e.altKey) { return; }
+      if (e.key === "p" || e.key === "P") { snPause(); return; }
+      var k = SN_KEYS[e.key];
+      if (!k) { return; }
+      e.preventDefault();
+      snTurn(k);
+    });
+    document.addEventListener("visibilitychange", function () { if (document.hidden && sn.run && !sn.paused) { snPause(); } });
+  })();
+
   /* ---------- arabic ---------- */
   var AR = {
+    "Pause": "إيقاف مؤقت", "Resume": "متابعة", "Restart": "إعادة البدء", "Play again": "العب مرة أخرى", "Paused.": "متوقف مؤقتًا.",
+    "A golden star shows up now and then. Grab it within 6 seconds for 3 points and extra growth.": "تظهر نجمة ذهبية بين حين وآخر. التقطها خلال 6 ثوانٍ لتحصل على 3 نقاط ونموّ إضافي.",
+    "Press P or the Pause button to take a break.": "اضغط P أو زر الإيقاف المؤقت لتأخذ استراحة.",
+    "All": "الكل", "No games match. Try another word.": "لا توجد ألعاب مطابقة. جرّب كلمة أخرى.",
+    "Snake": "الثعبان", "Arena": "الساحة", "Speed": "السرعة",
+    "Eat to grow. Every bite makes the snake faster and the arena smaller. Use arrow keys, WASD or swipe.": "تناول التفاح لتكبر. كل قضمة تجعل الثعبان أسرع والساحة أصغر. استخدم الأسهم أو WASD أو اسحب بإصبعك.",
+    "Big arena at first. Every bite makes it faster and tighter.": "ساحة كبيرة في البداية. كل قضمة تزيد السرعة وتضيّق المكان.",
+    "Go! Eat the apples.": "انطلق! تناول التفاحات.",
+    "The walls are closing in!": "الجدران تقترب!", "Arena shrunk. Keep going!": "صغُرت الساحة. واصل!",
+    "Press Start, then steer with the arrow keys, WASD or a swipe.": "اضغط ابدأ ثم وجّه الثعبان بالأسهم أو WASD أو بالسحب.",
+    "Eat apples to grow and score.": "تناول التفاح لتكبر وتجمع النقاط.",
+    "Every apple makes the snake faster.": "كل تفاحة تجعل الثعبان أسرع.",
+    "Every 3 apples the arena shrinks. A flashing red border warns you first.": "كل 3 تفاحات تصغر الساحة. يحذّرك إطار أحمر وامض أولًا.",
+    "Hitting a wall or your own tail ends the run.": "الاصطدام بالجدار أو بذيلك ينهي الجولة.",
+    "Snake charmer": "ساحر الثعابين", "Eat 10 apples in Snake": "تناول 10 تفاحات في لعبة الثعبان",
     "Pixel Playground": "ملعب البكسل",
-    "Twelve mini games. Every button talks back.": "اثنتا عشرة لعبة صغيرة. كل زر يردّ عليك.",
+    "Thirteen mini games. Every button talks back.": "ثلاث عشرة لعبة صغيرة. كل زر يردّ عليك.",
     "Level": "المستوى", "XP": "الخبرة", "Coins": "العملات", "Clicks": "النقرات",
     "Home": "الرئيسية", "Tic-tac-toe": "إكس أو", "Memory": "الذاكرة", "Click frenzy": "جنون النقر",
     "Number guess": "خمّن الرقم", "Rock paper scissors": "حجر ورقة مقص", "Lucky dice": "النرد الحظّي",
@@ -2384,6 +3817,88 @@ html[lang="ar"] body * {
     "Settings": "الإعدادات", "Badges": "الشارات",
     "Press anything.": "اضغط على أي شيء.", "Something happens.": "سيحدث شيء ما.",
     "Pick a game, earn XP and coins, and unlock badges. Not sure where to start? Let the arcade choose.": "اختر لعبة، اجمع الخبرة والعملات، وافتح الشارات. لا تعرف من أين تبدأ؟ دع الصالة تختار لك.",
+    "Free mini games.": "ألعاب صغيرة مجانية.", "Pick one and play.": "اختر واحدة وابدأ اللعب.",
+    "13 games that run right here in your browser. No download and no sign-up. Just tap Play on any game below.": "13 لعبة تعمل هنا في متصفحك مباشرة. بلا تحميل وبلا تسجيل. اضغط «العب» على أي لعبة في الأسفل.",
+    "How it works": "كيف يعمل الموقع", "Pick a game": "اختر لعبة", "Play and earn": "العب واكسب", "Unlock badges": "افتح الشارات",
+    "Choose any card below and press Play.": "اختر أي بطاقة في الأسفل واضغط «العب».",
+    "Every game gives you XP and coins. XP raises your level.": "كل لعبة تمنحك خبرة وعملات. والخبرة ترفع مستواك.",
+    "Reach goals to collect badges. Your progress is saved in your browser.": "حقّق الأهداف لتجمع الشارات. يُحفظ تقدّمك في متصفحك.",
+    "Classic games": "ألعاب كلاسيكية", "Skill challenges": "تحديات المهارة", "Just for laughs": "للضحك فقط",
+    "Feedback": "رأيك", "Your feedback": "رأيك يهمنا", "Send feedback": "أرسل رأيك",
+    "Tell us what you liked, what confused you, or what to add. We read every message.": "أخبرنا بما أعجبك، أو ما لم تفهمه، أو ما تريد إضافته. نقرأ كل رسالة.",
+    "What kind of message is it?": "ما نوع رسالتك؟", "Suggestion": "اقتراح", "Problem": "مشكلة", "Compliment": "إعجاب",
+    "How do you rate the site?": "كيف تقيّم الموقع؟", "Your message": "رسالتك", "Name or contact (optional)": "الاسم أو وسيلة تواصل (اختياري)",
+    "Please do not write passwords or private information.": "من فضلك لا تكتب كلمات مرور أو معلومات خاصة.",
+    "Sending...": "جارٍ الإرسال...", "Thank you! Your message was sent.": "شكرًا لك! تم إرسال رسالتك.",
+    "Please write a longer message first.": "من فضلك اكتب رسالة أطول أولًا.",
+    "Please wait a little before sending another message.": "انتظر قليلًا قبل إرسال رسالة أخرى.",
+    "Sending is not set up yet. Please try again later.": "الإرسال غير مفعّل بعد. حاول لاحقًا.",
+    "Could not send your message. Please try again.": "تعذّر إرسال رسالتك. حاول مجددًا.",
+    "Tap a square to place an X.": "اضغط على مربع لتضع علامة X.", "Get three in a row to win.": "اصنع ثلاث علامات متتالية لتفوز.",
+    "Hard bot never loses, so a draw is a good result.": "الروبوت الصعب لا يخسر، لذا التعادل نتيجة جيدة.",
+    "Flip two cards per turn.": "اقلب بطاقتين في كل دور.", "Matches stay open.": "الأزواج المتطابقة تبقى مفتوحة.",
+    "Fewer moves means more XP.": "كلما قلّت الحركات زادت الخبرة.", "Peek costs 3 coins and shows the board briefly.": "النظرة تكلّف 3 عملات وتُظهر اللوحة لحظات.",
+    "Press Start to begin a ten second timer.": "اضغط ابدأ لتبدأ مؤقت عشر ثوانٍ.", "Click the big button as often as you can.": "انقر على الزر الكبير أكبر عدد ممكن.",
+    "50 or more unlocks a badge.": "50 نقرة أو أكثر تفتح شارة.", "Type a number with the pad.": "اكتب رقمًا باستخدام اللوحة.",
+    "Press Guess to get higher or lower.": "اضغط خمّن لتعرف هل الرقم أعلى أم أقل.", "Hints cost 2 coins.": "التلميحات تكلّف عملتين.",
+    "Rock beats scissors.": "الحجر يهزم المقص.", "Scissors beat paper.": "المقص يهزم الورقة.", "Paper beats rock.": "الورقة تهزم الحجر.",
+    "Roll two dice.": "ارمِ نردين.", "Doubles pay 3 coins.": "الأزواج تمنح 3 عملات.", "Snake eyes pays 10.": "عينا الأفعى تمنح 10.",
+    "Press Start for a 20 second round.": "اضغط ابدأ لجولة مدتها 20 ثانية.", "Tap each mole as it appears.": "اضرب كل خلد عند ظهوره.",
+    "Missing a hole costs a point.": "الضغط على حفرة فارغة يخصم نقطة.",
+    "Reach the goal to unlock the next level: more holes and faster moles.": "حقّق الهدف لتفتح المستوى التالي: حفر أكثر وخلدان أسرع.",
+    "Watch the colors light up.": "راقب الألوان وهي تضيء.", "Repeat the pattern in order.": "كرّر النمط بالترتيب.",
+    "One wrong press ends the game.": "ضغطة خاطئة واحدة تنهي اللعبة.",
+    "Reach the goal round to unlock the next level: more pads and a faster tempo.": "اصل إلى جولة الهدف لتفتح المستوى التالي: أزرار أكثر وإيقاع أسرع.",
+    "Click the box to arm it.": "انقر على المربع لتفعّله.", "Wait for green. Do not click early.": "انتظر اللون الأخضر ولا تنقر مبكرًا.",
+    "Under 300 ms unlocks a badge.": "أقل من 300 مللي ثانية يفتح شارة.",
+    "Press Start for a 15 second chase.": "اضغط ابدأ لمطاردة مدتها 15 ثانية.", "Click the button to catch it.": "انقر على الزر لتمسك به.",
+    "It hops away, and gets better at dodging the more you catch.": "يقفز بعيدًا، ويزداد براعة في المراوغة كلما أمسكت به.",
+    "Pet, feed, walk or sing to Rocky.": "داعب روكي أو أطعمه أو تمشَّ معه أو غنِّ له.", "Ignoring him makes him sulk.": "تجاهله يجعله يتجهّم.",
+    "He is a rock, so results are hard to measure.": "هو صخرة، لذا يصعب قياس النتائج.",
+    "Each topping adds chaos.": "كل إضافة تزيد الفوضى.", "Serve between 70 and 100 for a perfectly cursed pizza.": "قدّم بين 70 و100 لبيتزا ملعونة تمامًا.",
+    "Over 100 and the pizza explodes.": "فوق 100 تنفجر البيتزا.",
+    "Rules closed.": "أُغلقت القواعد.", "Showing rules.": "عرض القواعد.", "Feed hidden.": "تم إخفاء السجل.", "Feed visible.": "السجل ظاهر.", "Feed cleared.": "تم مسح السجل.",
+    "Back at the top.": "عدنا إلى الأعلى.", "Daily bonus already claimed. Come back tomorrow.": "أخذت مكافأة اليوم. عُد غدًا.",
+    "Daily bonus: +10 coins and +20 XP!": "مكافأة اليوم: +10 عملات و+20 خبرة!", "Press Erase again within 4 seconds to confirm.": "اضغط «امسح» مرة أخرى خلال 4 ثوانٍ للتأكيد.",
+    "Progress erased. Fresh start!": "تم مسح التقدم. بداية جديدة!", "Stats copied to your clipboard.": "تم نسخ إحصائياتك.",
+    "Sound on.": "الصوت يعمل.", "Sound off.": "الصوت مغلق.", "Round finished. Press New round.": "انتهت الجولة. اضغط جولة جديدة.",
+    "That square is taken.": "هذا المربع مشغول.", "You beat the bot. Nice line.": "هزمت الروبوت. خط رائع.",
+    "The bot took that round. Try again.": "الروبوت فاز بهذه الجولة. حاول مجددًا.", "Draw. Nobody blinks.": "تعادل. لا أحد يرمش.",
+    "New round. You are X.": "جولة جديدة. أنت X.", "Easy bot selected.": "اخترت الروبوت السهل.", "Hard bot selected. Good luck.": "اخترت الروبوت الصعب. بالتوفيق.",
+    "Hold on, cards are flipping back.": "انتظر، البطاقات تنقلب.", "That card is already open.": "هذه البطاقة مفتوحة.",
+    "No match. Remember those.": "لا تطابق. تذكّرها.", "You need 3 coins to peek.": "تحتاج 3 عملات للنظرة.",
+    "Peeking for a moment. Memorize!": "نظرة سريعة. احفظ!", "Cards shuffled.": "تم خلط البطاقات.",
+    "Already running. Keep clicking!": "اللعبة جارية. واصل النقر!", "Frenzy started. Ten seconds!": "بدأ الجنون. عشر ثوانٍ!", "Frenzy reset.": "أُعيد ضبط الجنون.",
+    "Enter a number from 1 to 100.": "أدخل رقمًا من 1 إلى 100.", "Solved already. Press New number.": "تم الحل. اضغط رقم جديد.",
+    "New number picked. Go!": "تم اختيار رقم جديد. انطلق!", "A fresh secret number is ready.": "رقم سري جديد جاهز.",
+    "Already solved.": "تم الحل بالفعل.", "You need 2 coins for a hint.": "تحتاج عملتين للتلميح.",
+    "Tie. Great minds think alike.": "تعادل. العقول الكبيرة تتفق.", "Duel score reset.": "صُفّرت نتيجة المبارزة.",
+    "Dice stats cleared.": "تم مسح إحصاءات النرد.", "Finish the round first.": "أنهِ الجولة أولًا.",
+    "Round already running.": "الجولة جارية.", "Missed. -1 point.": "أخطأت. -1 نقطة.", "All whack-a-mole levels cleared!": "أنهيت كل مستويات اضرب الخلد!",
+    "Round cancelled.": "أُلغيت الجولة.", "Wait for the pattern to finish.": "انتظر انتهاء النمط.",
+    "Simon says: watch the pattern.": "سيمون يقول: راقب النمط.", "Final level cleared. You are a maestro!": "أنهيت المستوى الأخير. أنت أستاذ!",
+    "Armed. Wait for green.": "تم التفعيل. انتظر الأخضر.", "Too early. Wait for green.": "مبكر جدًا. انتظر الأخضر.",
+    "The button is running. Chase it!": "الزر يهرب. طارده!", "It is already running. So should you.": "إنه يهرب بالفعل. اركض خلفه.",
+    "It is just sitting there. Press Start to make it panic.": "إنه جالس هناك. اضغط ابدأ ليهرب.", "Zero. The button is laughing at you.": "صفر. الزر يضحك عليك.",
+    "Nope!": "لا!", "Too slow, human.": "بطيء جدًا أيها البشري.", "I did not sign up for this.": "لم أوافق على هذا.", "My lawyer says no.": "محاميّ يقول لا.",
+    "Stop it, that tickles.": "توقف، هذا يدغدغني.", "Plot twist: I have legs.": "مفاجأة: لدي ساقان.", "You caught me. I am telling everyone.": "أمسكت بي. سأخبر الجميع.", "Fine. Take your point.": "حسنًا. خذ نقطتك.",
+    "Pineapple": "أناناس", "Anchovies": "أنشوجة", "Gummy bears": "دببة جيلاتينية", "Old socks": "جوارب قديمة", "Glitter": "بريق لامع", "Cereal": "رقائق الإفطار",
+    "Rubber duck": "بطة مطاطية", "Ketchup swirl": "دوّامة كاتشب", "Spaghetti": "سباغيتي", "Mystery meat": "لحم غامض",
+    "Italy just felt a disturbance.": "شعرت إيطاليا باضطراب.", "The fish did not consent.": "السمكة لم توافق.", "They look very nervous.": "يبدون متوترين جدًا.",
+    "Smells like confidence.": "رائحتها ثقة.", "Now it is fancy.": "الآن صارت فاخرة.", "Breakfast and dinner, united at last.": "الفطور والعشاء اجتمعا أخيرًا.",
+    "It squeaks when sliced.": "تصرّ عند تقطيعها.", "A crime, but a tidy one.": "جريمة، لكنها مرتبة.", "Pizza inception.": "بيتزا داخل بيتزا.", "Nobody asked. Nobody knows.": "لم يسأل أحد. لا أحد يعرف.",
+    "BOOM! Too cursed. The oven is gone.": "بووم! لعنة زائدة. اختفى الفرن.", "That pizza is finished. Press New pizza.": "انتهت هذه البيتزا. اضغط بيتزا جديدة.",
+    "Already served or exploded. Press New pizza.": "قُدّمت أو انفجرت. اضغط بيتزا جديدة.", "You served an empty plate. Bold, but no.": "قدّمت طبقًا فارغًا. جريء، لكن لا.",
+    "Perfectly cursed! The customer cried, then asked for seconds.": "ملعونة تمامًا! بكى الزبون ثم طلب المزيد.",
+    "Pretty weird. The customer ate it and avoided eye contact.": "غريبة جدًا. أكلها الزبون وتجنّب النظر.",
+    "Too normal. The customer asked if this was just bread.": "عادية جدًا. سأل الزبون هل هذا مجرد خبز.",
+    "Difficulty": "الصعوبة", "Easy": "سهل", "Medium": "متوسط", "Hard": "صعب",
+    "Press start, then click as fast as you can before the timer runs out.": "اضغط ابدأ ثم انقر بأسرع ما تستطيع قبل انتهاء المؤقت.",
+    "I picked a secret number. Use the pad, then press Guess.": "اخترت رقمًا سريًا. استخدم اللوحة ثم اضغط خمّن.",
+    "Enter a number in the allowed range.": "أدخل رقمًا ضمن النطاق المسموح.",
+    "Harder modes cost coins per roll.": "المستويات الأصعب تكلّف عملات في كل رمية.",
+    "Press Start to begin the timer.": "اضغط ابدأ لتبدأ المؤقت.",
+    "More": "المزيد",
     "Surprise me": "فاجئني", "Gamer fact": "معلومة للاعبين", "Claim daily bonus": "خذ مكافأة اليوم",
     "Play": "العب", "Rules": "القواعد", "Got it": "فهمت", "Start": "ابدأ", "Reset": "إعادة",
     "Beat the bot on easy, or try to survive hard mode.": "اهزم الروبوت في الوضع السهل، أو حاول النجاة في الصعب.",
@@ -2448,6 +3963,50 @@ html[lang="ar"] body * {
   };
   function L(s) { return AR[s] !== undefined ? AR[s] : s; }
   var AR_RX = [
+    [/^(Hit the wall|Bit your own tail|Crushed by the walls|Arena full, perfect run)! Score: (\d+)\.( New best!)?$/, function (m, a, b, c) { return ({ "Hit the wall": "اصطدمت بالجدار", "Bit your own tail": "عضضت ذيلك", "Crushed by the walls": "سحقتك الجدران", "Arena full, perfect run": "امتلأت الساحة، جولة مثالية" })[a] + "! النقاط: " + b + "." + (c ? " رقم قياسي جديد!" : ""); }],
+    [/^Difficulty: (Easy|Medium|Hard)\.$/, function (m, a) { return "الصعوبة: " + L(a) + "."; }],
+    [/^You need (\d) coins to roll\. Switch to Easy to play free\.$/, function (m, a) { return "تحتاج " + a + " عملات للرمي. اختر «سهل» لتلعب مجانًا."; }],
+    [/^Rating: (\d) of 5\.$/, function (m, a) { return "التقييم: " + a + " من 5."; }],
+    [/^The arcade picked: (.+)\. Good luck!$/, function (m, a) { return "اختارت الصالة: " + L(VIEWN[a] || a) + ". بالتوفيق!"; }],
+    [/^Round over: (\d+) moles\.$/, function (m, a) { return "انتهت الجولة: " + a + " خلد."; }],
+    [/^Level (\d+) is locked\. Clear level (\d+) first\.$/, function (m, a, b) { return "المستوى " + a + " مقفل. أنهِ المستوى " + b + " أولًا."; }],
+    [/^(Whack-a-mole|Simon) level (\d+) selected\.$/, function (m, a, b) { return "اخترت المستوى " + b + " في " + (a === "Simon" ? "سيمون" : "اضرب الخلد") + "."; }],
+    [/^Whack! (\d+) so far\.$/, function (m, a) { return "ضربة! " + a + " حتى الآن."; }],
+    [/^Level (\d+) cleared! Level (\d+) is next\.$/, function (m, a, b) { return "أنهيت المستوى " + a + "! التالي هو " + b + "."; }],
+    [/^Level cleared with (\d+)! Level (\d+) unlocked\.$/, function (m, a, b) { return "أنهيت المستوى بـ " + a + "! فُتح المستوى " + b + "."; }],
+    [/^Level (\d+) cleared! Level (\d+) unlocked\.$/, function (m, a, b) { return "أنهيت المستوى " + a + "! فُتح المستوى " + b + "."; }],
+    [/^Final level cleared with (\d+)! Mole legend\.$/, function (m, a) { return "أنهيت المستوى الأخير بـ " + a + "! أسطورة الخلد."; }],
+    [/^Time! (\d+) of (\d+) needed\. Try again\.$/, function (m, a, b) { return "انتهى الوقت! " + a + " من " + b + " مطلوبة. حاول مجددًا."; }],
+    [/^Simon level (\d+) cleared!$/, function (m, a) { return "أنهيت مستوى سيمون " + a + "!"; }],
+    [/^(?:Wrong color|Game over)\. You cleared (\d+) rounds\.$/, function (m, a) { return "انتهت اللعبة. أنهيت " + a + " جولات."; }],
+    [/^Round cleared! Now (\d+) steps\.$/, function (m, a) { return "أنهيت الجولة! الآن " + a + " خطوات."; }],
+    [/^Reaction time: (\d+) ms\.$/, function (m, a) { return "زمن ردّ الفعل: " + a + " مللي ثانية."; }],
+    [/^(\d+) ms\. Click to go again$/, function (m, a) { return a + " مللي ثانية. انقر للإعادة"; }],
+    [/^Caught (\d+)\. The button needs therapy now\.$/, function (m, a) { return "أمسكت بـ " + a + ". الزر يحتاج علاجًا نفسيًا الآن."; }],
+    [/^Caught (\d+)! The button has filed a complaint\.$/, function (m, a) { return "أمسكت بـ " + a + "! الزر قدّم شكوى."; }],
+    [/^Found it in (\d+) tries!$/, function (m, a) { return "وجدته في " + a + " محاولات!"; }],
+    [/^(\d+) is too (low|high)\.(?: Go (?:higher|lower)\.)?$/, function (m, a, b) { return a + (b === "low" ? " أقل من المطلوب. اصعد." : " أكبر من المطلوب. انزل."); }],
+    [/^Correct! It was (\d+)\.$/, function (m, a) { return "صحيح! كان " + a + "."; }],
+    [/^It is (even|odd) and between (\d+) and (\d+)\.$/, function (m, a, b, c) { return "الرقم " + (a === "even" ? "زوجي" : "فردي") + " وبين " + b + " و" + c + "."; }],
+    [/^Hint used\. The number is (even|odd)\.$/, function (m, a) { return "استخدمت تلميحًا. الرقم " + (a === "even" ? "زوجي" : "فردي") + "."; }],
+    [/^Pad: (.+)$/, function (m, a) { return "اللوحة: " + (a === "cleared" ? "مسح" : a === "undo" ? "تراجع" : a); }],
+    [/^Match! (.+)$/, function (m, a) { return "تطابق! " + a; }],
+    [/^Flipped a card: (.+)$/, function (m, a) { return "قلبت بطاقة: " + a; }],
+    [/^Board cleared in (\d+) moves! \+(\d+) XP$/, function (m, a, b) { return "أنهيت اللوحة في " + a + " حركة! +" + b + " خبرة"; }],
+    [/^Board cleared in (\d+) moves\.$/, function (m, a) { return "أنهيت اللوحة في " + a + " حركة."; }],
+    [/^(\d+) clicks and counting!$/, function (m, a) { return a + " نقرة وما زلت تعدّ!"; }],
+    [/^Frenzy over: (\d+) clicks\.$/, function (m, a) { return "انتهى الجنون: " + a + " نقرة."; }],
+    [/^Time! (\d+) clicks \((.+) per second\)\.$/, function (m, a, b) { return "انتهى الوقت! " + a + " نقرة (" + b + " في الثانية)."; }],
+    [/^X placed on square (\d)\. Bot replied\.$/, function (m, a) { return "وضعت X في المربع " + a + ". ردّ الروبوت."; }],
+    [/^Tie on (rock|paper|scissors)\.$/, function (m, a) { return "تعادل على " + RPSW[a] + "."; }],
+    [/^(rock|paper|scissors) beats (rock|paper|scissors)\. You win!$/, function (m, a, b) { return RPSW[a] + " يتغلب على " + RPSW[b] + ". فزت!"; }],
+    [/^You win! (rock|paper|scissors) beats (rock|paper|scissors)\.$/, function (m, a, b) { return "فزت! " + RPSW[a] + " يتغلب على " + RPSW[b] + "."; }],
+    [/^(rock|paper|scissors) beats (rock|paper|scissors)\. You lose\.$/, function (m, a, b) { return RPSW[a] + " يتغلب على " + RPSW[b] + ". خسرت."; }],
+    [/^You lose\. (rock|paper|scissors) beats (rock|paper|scissors)\.$/, function (m, a, b) { return "خسرت. " + RPSW[a] + " يتغلب على " + RPSW[b] + "."; }],
+    [/^(\S+) (Pineapple|Anchovies|Gummy bears|Old socks|Glitter|Cereal|Rubber duck|Ketchup swirl|Spaghetti|Mystery meat)$/, function (m, a, b) { return a + " " + L(b); }],
+    [/^(Pineapple|Anchovies|Gummy bears|Old socks|Glitter|Cereal|Rubber duck|Ketchup swirl|Spaghetti|Mystery meat): (.+)$/, function (m, a, b) { return L(a) + ": " + L(b); }],
+    [/^Chaos (\d+)\. (.+)$/, function (m, a, b) { return "الفوضى " + a + ". " + L(b); }],
+    [/^BOOM! The pizza exploded at (\d+) chaos\.$/, function (m, a) { return "بووم! انفجرت البيتزا عند " + a + " فوضى."; }],
     [/^Level (\d+) of (\d+): (\d+) holes, goal (\d+) moles\.$/, function (m, a, b, c, d) { return "المستوى " + a + " من " + b + ": " + c + " حفرة، الهدف " + d + " خلد."; }],
     [/^Level (\d+) of (\d+): (\d+) pads, reach round (\d+)\.$/, function (m, a, b, c, d) { return "المستوى " + a + " من " + b + ": " + c + " أزرار، الوصول للجولة " + d + "."; }],
     [/^Lv (\d+)$/, function (m, a) { return "مستوى " + a; }],
@@ -2504,6 +4063,7 @@ html[lang="ar"] body * {
     var root = document.documentElement;
     root.lang = ar ? "ar" : "en";
     root.dir = ar ? "rtl" : "ltr";
+    $$("[data-ph]").forEach(function (e) { e.placeholder = ar ? e.getAttribute("data-ph-ar") : e.getAttribute("data-ph"); });
     document.title = "ملعب البكسل | ألعاب صغيرة مجانية - Pixel Playground";
     $("#btnLang").textContent = ar ? "English" : "العربية";
     if (ar) {
@@ -2513,7 +4073,37 @@ html[lang="ar"] body * {
         if (arOrig.has(n)) { n.nodeValue = arOrig.get(n); arOrig.delete(n); }
       });
     }
+    cardTips();
   }
+
+  /* ---------- home: search, categories, tile tooltips ---------- */
+  var home = { cat: -1 };
+  function homeFilter() {
+    var q = ($("#gameSearch").value || "").trim().toLowerCase();
+    var grids = $$("#view-home .grid.cols3"), titles = $$("#view-home .section-title"), any = 0;
+    grids.forEach(function (g, i) {
+      var shown = 0;
+      $$(".gamecard", g).forEach(function (c) {
+        var hay = (c.querySelector("h3").textContent + " " + c.querySelector("p").textContent + " " + (c.getAttribute("data-en") || "")).toLowerCase();
+        var ok = (home.cat < 0 || home.cat === i) && (!q || hay.indexOf(q) > -1);
+        c.hidden = !ok;
+        if (ok) { shown++; }
+      });
+      g.hidden = !shown;
+      if (titles[i]) { titles[i].hidden = !shown; }
+      any += shown;
+    });
+    $("#homeEmpty").hidden = any > 0;
+  }
+  function cardTips() {
+    $$("#view-home .gamecard").forEach(function (c) { c.title = c.querySelector("p").textContent.trim(); });
+  }
+  document.addEventListener("click", function (e) {
+    var card = e.target.closest(".gamecard");
+    if (!card || e.target.closest("button")) { return; }
+    var go = card.querySelector('[data-action="nav"]');
+    if (go) { go.click(); }
+  });
 
   /* ---------- misc ---------- */
   var facts = [
@@ -2526,7 +4116,7 @@ html[lang="ar"] body * {
   ];
 
   function surprise() {
-    var views = ["ttt", "mem", "frenzy", "guess", "rps", "dice", "whack", "simon", "react", "runaway", "rock", "pizza"];
+    var views = ["ttt", "mem", "frenzy", "guess", "rps", "dice", "whack", "simon", "react", "snake", "runaway", "rock", "pizza"];
     var v = views[Math.floor(Math.random() * views.length)];
     nav(v);
     say("The arcade picked: " + v + ". Good luck!", "info");
@@ -2562,7 +4152,7 @@ html[lang="ar"] body * {
     state.ach = {};
     state.whackBest = 0; state.simonBest = 0; state.reactBest = 0;
     state.whackLvl = 1; state.simonLvl = 1; wh.lvl = 1; si.lvl = 1;
-    state.runBest = 0; state.rockPets = 0; state.pizzaWins = 0;
+    state.runBest = 0; state.rockPets = 0; state.pizzaWins = 0; state.snakeBest = 0; snInfo();
     whRender(); siBuild(); siInfo();
     state.bonusDay = "";
     say("Progress erased. Fresh start!", "info");
@@ -2576,6 +4166,7 @@ html[lang="ar"] body * {
     }
     var next = cur === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
+    snDraw(true);
     try { localStorage.setItem(KEY + "-theme", next); } catch (e) {}
     say("Theme: " + next + ".", "info");
   }
@@ -2643,9 +4234,21 @@ html[lang="ar"] body * {
     "wh-hit": function (b) { whHit(parseInt(b.getAttribute("data-i"), 10)); },
     "si-start": siStart,
     "si-pad": function (b) { siPress(parseInt(b.getAttribute("data-c"), 10)); },
+    "home-cat": function (b) {
+      home.cat = parseInt(b.getAttribute("data-c"), 10);
+      $$("#homeCats button").forEach(function (x) { x.classList.toggle("on", x === b); x.classList.toggle("ghost", x !== b); });
+      homeFilter();
+    },
+    "sn-start": snStart,
+    "sn-pause": snPause,
+    "sn-dir": function (b) { snTurn(b.getAttribute("data-d")); },
     "re-area": reArea,
     "rb-start": rbStart,
     "rb-catch": rbCatch,
+    "fb-type": function (b) { fbType(b.getAttribute("data-t"), b); say("Message type selected.", "info"); },
+    "fb-star": function (b) { var n = parseInt(b.getAttribute("data-n"), 10); fbStars(n); say("Rating: " + n + " of 5.", "info"); },
+    "fb-send": fbSend,
+    "diff": function (b) { setDiff(b.getAttribute("data-g"), parseInt(b.getAttribute("data-d"), 10)); },
     "lang": function () {
       state.lang = state.lang === "ar" ? "en" : "ar";
       applyLang();
@@ -2717,9 +4320,24 @@ html[lang="ar"] body * {
   siInfo();
   rockRender();
   pzRender();
-  $("#rbBtn").addEventListener("mouseenter", function () {
-    if (rb.run && Math.random() < Math.min(0.85, 0.4 + rb.score * 0.05)) { rbMove(); }
+  diffRender();
+  ttt.hard = state.diff.ttt === 2;
+  $("#fbMsg").addEventListener("input", function () {
+    $("#fbCount").textContent = this.value.length + " / 1000";
   });
+  $("#rbBtn").addEventListener("mouseenter", function () {
+    if (rb.run && Math.random() < Math.min(0.85, [0.2, 0.4, 0.6][state.diff.runaway] + rb.score * 0.05)) { rbMove(); }
+  });
+  ["Classic games", "Skill challenges", "Just for laughs"].forEach(function (t, i) {
+    var g = $$("#view-home .grid.cols3")[i];
+    if (!g) { return; }
+    var h = document.createElement("h2");
+    h.className = "section-title";
+    h.textContent = t;
+    g.parentNode.insertBefore(h, g);
+  });
+  $$("#view-home .gamecard").forEach(function (c) { c.setAttribute("data-en", c.querySelector("h3").textContent + " " + c.querySelector("p").textContent); });
+  $("#gameSearch").addEventListener("input", homeFilter);
   arObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
   applyLang();
   logLine("Welcome to Pixel Playground. Press any button.");
